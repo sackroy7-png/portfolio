@@ -1,5 +1,6 @@
 // Données et règles métier du prototype (toutes les offres sont fictives).
 import OFFERS_RAW from "../../src/content/saisonia-offres.json";
+import { compat } from "./match.js";
 
 export const CITIES = {
   "Clermont-Ferrand": [45.7772, 3.087],
@@ -62,13 +63,9 @@ export const toggle = (list, value) => (list.includes(value) ? list.filter((v) =
 
 // Pourquoi une offre correspond (ou non) au profil : utilisé partout dans l'interface.
 export function fit(offer, profile) {
-  const ageOk = profile.age >= offer.minAge;
-  const levelOk = offer.levels.includes(profile.level);
-  const contractOk = !profile.wanted.length || profile.wanted.includes(offer.contract);
-  const near = offer.km <= profile.radius;
-  const skills = offer.skills.filter((s) => profile.skills.includes(s));
-  const score = [ageOk, levelOk, contractOk, near].filter(Boolean).length + skills.length * 0.5;
-  return { ageOk, levelOk, contractOk, near, skills, match: ageOk && levelOk && contractOk && near, score };
+  const r = compat(offer, profile);
+  const ok = Object.fromEntries(r.criteria.map((c) => [c.key, c.ok]));
+  return { ...r, ageOk: ok.age, levelOk: ok.level, contractOk: ok.contract, near: ok.distance, score: r.pct };
 }
 
-export const withDistance = (city) => OFFERS.map((o) => ({ ...o, km: distanceKm(city, o.city) }));
+export const withDistance = (city, extra = []) => [...OFFERS, ...extra].map((o) => ({ ...o, km: distanceKm(city, o.city) }));
