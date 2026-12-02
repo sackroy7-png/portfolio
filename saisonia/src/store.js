@@ -1,8 +1,10 @@
-// État de la démo : profil, candidatures, favoris. Gardé dans le navigateur du visiteur.
+// État de la démo, partagé par les deux côtés (jeune et entreprise). Gardé dans le navigateur du visiteur.
 import { useEffect, useReducer } from "react";
 import { toggle } from "./data.js";
+import DEMO from "../../src/content/saisonia-entreprise.json";
 
-const KEY = "saisonia-app-v1";
+const KEY = "saisonia-app-v2";
+export const DEFAULT_COMPANY = DEMO.company;
 
 export const DEFAULT_PROFILE = {
   firstName: "Alex",
@@ -31,7 +33,33 @@ const DEFAULT_APPS = [
   { id: 10, status: "refusee", history: [["envoyee", "1 sept."], ["vue", "2 sept."], ["refusee", "8 sept."]], message: "" },
 ];
 
-const initial = { onboarded: false, profile: DEFAULT_PROFILE, apps: DEFAULT_APPS, saved: [11, 2], readNotifs: [] };
+// Candidatures fictives reçues par l'entreprise de démo.
+const DEFAULT_RECEIVED = DEMO.candidates.map((c) => ({
+  ...c,
+  history: [["envoyee", c.when], ...(c.status !== "envoyee" ? [["vue", c.when]] : []), ...(["entretien", "acceptee", "refusee"].includes(c.status) ? [[c.status, c.when]] : [])],
+}));
+
+const initial = {
+  role: null, // "jeune" | "entreprise" : le côté affiché
+  onboarded: false,
+  employerOnboarded: false,
+  profile: DEFAULT_PROFILE,
+  apps: DEFAULT_APPS,
+  saved: [11, 2],
+  readNotifs: [],
+  company: DEFAULT_COMPANY,
+  myOffers: DEMO.offers,
+  received: DEFAULT_RECEIVED,
+};
+
+// Créneaux proposés par l'entreprise pour un entretien.
+export const SLOTS = ["Mardi 10 nov. · 10 h", "Mercredi 11 nov. · 14 h", "Samedi 14 nov. · 9 h 30"];
+
+// Met à jour le statut d'une candidature (vue, entretien, acceptée, refusée) en gardant l'historique.
+function withStatus(app, status, interview) {
+  if (app.status === status) return app;
+  return { ...app, status, history: [...app.history, [status, "Aujourd'hui"]], interview: interview || app.interview };
+}
 const NEXT = { envoyee: "vue", vue: "entretien", entretien: "acceptee" };
 
 function reducer(state, action) {
@@ -61,12 +89,32 @@ function reducer(state, action) {
           };
         }),
       };
+    case "setRole":
+      return { ...state, role: action.role };
+    case "onboardEmployer":
+      return { ...state, employerOnboarded: true, company: { ...state.company, ...action.company } };
+    case "company":
+      return { ...state, company: { ...state.company, ...action.patch } };
+    case "publishOffer": {
+      const id = 200 + state.myOffers.length;
+      const offer = { ...action.offer, id, company: state.company.name, companyAbout: state.company.about, city: state.company.city, domain: state.company.sector, featured: false, isNew: true, posted: "aujourd'hui" };
+      return { ...state, myOffers: [...state.myOffers, offer] };
+    }
+    case "decide": {
+      // Réponse de l'entreprise : sur une candidature fictive (seed) ou sur celle du visiteur côté jeune (self).
+      const where = { when: action.slot, where: "Au magasin ou en visio" };
+      const interview = action.status === "entretien" ? where : undefined;
+      if (action.source === "self") return { ...state, apps: state.apps.map((a) => (a.id === action.id ? withStatus(a, action.status, interview) : a)) };
+      return { ...state, received: state.received.map((r) => (r.id === action.id ? withStatus(r, action.status, interview) : r)) };
+    }
     case "save":
       return { ...state, saved: toggle(state.saved, action.id) };
     case "readNotif":
       return { ...state, readNotifs: [...new Set([...state.readNotifs, ...action.ids])] };
+    case "replayEmployerOnboarding":
+      return { ...state, employerOnboarded: false };
     case "reset":
-      return { ...initial, onboarded: true };
+      return initial;
     default:
       return state;
   }

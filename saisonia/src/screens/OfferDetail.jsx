@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CONTRACT_TONES, fit, kmLabel } from "../data.js";
-import { Avatar, ContractTag, Icon, Sheet, StatusPill } from "../components/ui.jsx";
+import { Avatar, ContractTag, Icon, ScoreBlock, Sheet, StatusPill } from "../components/ui.jsx";
 
 const QUICK_MESSAGES = ["Je suis disponible tout l'été.", "J'habite à proximité.", "J'ai déjà travaillé en contact avec des clients."];
 
@@ -118,15 +118,7 @@ export default function OfferDetail({ offer, state, dispatch, go, back, toast })
           </p>
         </section>
 
-        <section className="detail-section">
-          <h2>Pourquoi cette offre</h2>
-          <ul className="fit">
-            <li className={f.near ? "ok" : ""}>{f.near ? "Dans ta zone de recherche" : `Hors de ta zone (${profile.radius} km)`}</li>
-            <li className={f.levelOk ? "ok" : ""}>{f.levelOk ? "Ouverte à ton niveau" : "Niveau différent du tien"}</li>
-            <li className={f.contractOk ? "ok" : ""}>{f.contractOk ? `Tu cherches : ${offer.contract}` : `${offer.contract} : pas dans tes recherches`}</li>
-            {f.skills.length > 0 && <li className="ok">Tes compétences : {f.skills.join(", ")}</li>}
-          </ul>
-        </section>
+        <ScoreBlock result={f} title="Compatibilité avec ton profil" />
 
         <section className="detail-section">
           <h2>Missions</h2>

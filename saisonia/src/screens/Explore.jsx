@@ -189,7 +189,7 @@ export default function Explore({ state, offers, go, onSave, preset, focus }) {
 
       <div className="stack">
         {results.map((o) => (
-          <OfferCard key={o.id} offer={o} onOpen={(id) => go({ screen: "offer", id })} saved={saved.includes(o.id)} onSave={onSave} applied={applied.has(o.id)} />
+          <OfferCard key={o.id} offer={o} onOpen={(id) => go({ screen: "offer", id })} saved={saved.includes(o.id)} onSave={onSave} applied={applied.has(o.id)} pct={o.f.pct} />
         ))}
       </div>
       {results.length === 0 && (

@@ -48,10 +48,10 @@ export default function Home({ state, offers, notifCount, go, onSave }) {
           <h2>Pour toi</h2>
           <button type="button" className="link" onClick={() => go({ tab: "explore", preset: { forMe: true } })}>Tout voir</button>
         </div>
-        <p className="section__sub">{forYou.length} offre{forYou.length > 1 ? "s" : ""} adaptée{forYou.length > 1 ? "s" : ""} à ton âge, ton niveau et ta zone.</p>
+        <p className="section__sub">{forYou.length} offre{forYou.length > 1 ? "s" : ""} compatible{forYou.length > 1 ? "s" : ""} à 60 % ou plus avec ton profil (âge, niveau, contrat, distance, compétences).</p>
         <div className="stack">
           {forYou.slice(0, 3).map(({ o, f }) => (
-            <OfferCard key={o.id} offer={o} onOpen={(id) => go({ screen: "offer", id })} saved={saved.includes(o.id)} onSave={onSave} applied={applied.has(o.id)}
+            <OfferCard key={o.id} offer={o} onOpen={(id) => go({ screen: "offer", id })} saved={saved.includes(o.id)} onSave={onSave} applied={applied.has(o.id)} pct={f.pct}
               reason={f.skills.length ? `Tes compétences : ${f.skills.join(", ")}` : `À ${o.km < 3 ? "deux pas" : `${o.km} km`} de chez toi`} />
           ))}
           {forYou.length === 0 && <p className="muted">Aucune offre ne correspond encore : élargis ta zone dans ton profil.</p>}

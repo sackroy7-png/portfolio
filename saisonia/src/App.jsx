@@ -8,6 +8,12 @@ import Explore from "./screens/Explore.jsx";
 import OfferDetail from "./screens/OfferDetail.jsx";
 import { Applications, ApplicationDetail, Notifications } from "./screens/Applications.jsx";
 import Profile from "./screens/Profile.jsx";
+import RoleChoice from "./screens/RoleChoice.jsx";
+import EmployerOnboarding from "./screens/employer/EmployerOnboarding.jsx";
+import { EmployerHome, EmployerOffers, EmployerProfile } from "./screens/employer/EmployerScreens.jsx";
+import { CandidateDetail, Candidates } from "./screens/employer/Candidates.jsx";
+import PublishOffer from "./screens/employer/PublishOffer.jsx";
+import { employerApplications, employerOffers } from "./employer.js";
 import logo from "./assets/logo.png";
 
 const TABS = [
@@ -15,6 +21,12 @@ const TABS = [
   { id: "explore", label: "Rechercher", icon: "search" },
   { id: "applications", label: "Candidatures", icon: "briefcase" },
   { id: "profile", label: "Profil", icon: "user" },
+];
+const EMPLOYER_TABS = [
+  { id: "home", label: "Accueil", icon: "home" },
+  { id: "offers", label: "Mes offres", icon: "briefcase" },
+  { id: "candidates", label: "Candidats", icon: "users" },
+  { id: "profile", label: "Entreprise", icon: "store" },
 ];
 const EMBED = new URLSearchParams(window.location.search).has("embed");
 
@@ -29,6 +41,7 @@ function useNotifications(state, offers) {
       if (a.status === "entretien") items.push({ key: `app-${a.id}-entretien`, icon: "📅", title: "Entretien confirmé", text: `${o.company} · ${a.interview?.when || ""}`, target: { screen: "application", id: a.id } });
       if (a.status === "acceptee") items.push({ key: `app-${a.id}-ok`, icon: "🎉", title: "Candidature acceptée", text: `${o.title} · ${o.company}`, target: { screen: "application", id: a.id } });
       if (a.status === "vue") items.push({ key: `app-${a.id}-vue`, icon: "👀", title: "Candidature vue", text: `${o.company} a consulté ton profil`, target: { screen: "application", id: a.id } });
+      if (a.status === "refusee") items.push({ key: `app-${a.id}-non`, icon: "✉️", title: "Réponse de l'entreprise", text: `${o.company} n'a pas retenu ta candidature`, target: { screen: "application", id: a.id } });
     });
     offers
       .filter((o) => o.isNew && !applied.has(o.id) && fit(o, state.profile).match)
@@ -45,9 +58,13 @@ export default function App() {
   const [toastText, setToastText] = useState("");
   const viewport = useRef(null);
 
-  const offers = useMemo(() => withDistance(state.profile.city), [state.profile.city]);
+  const offers = useMemo(() => withDistance(state.profile.city, state.myOffers), [state.profile.city, state.myOffers]);
   const offersById = useMemo(() => Object.fromEntries(offers.map((o) => [o.id, o])), [offers]);
   const notifs = useNotifications(state, offers);
+  const isEmployer = state.role === "entreprise";
+  const myOffers = useMemo(() => employerOffers(state, offers), [state, offers]);
+  const candidates = useMemo(() => employerApplications(state, offersById), [state, offersById]);
+  const [candPreset, setCandPreset] = useState({});
   const unread = notifs.filter((n) => !n.read).length;
 
   // Le bouton « retour » du téléphone ou du navigateur referme l'écran ouvert.
@@ -72,6 +89,7 @@ export default function App() {
         return [];
       });
       if (target.tab === "explore" && (target.preset || target.focus)) setExplore({ preset: target.preset || {}, focus: !!target.focus });
+      if (target.tab === "candidates") setCandPreset(target.preset || { offerId: null });
       setTab(target.tab);
       viewport.current?.scrollTo(0, 0);
       return;
@@ -106,31 +124,58 @@ export default function App() {
     if (app) pushed = <ApplicationDetail key={`a${top.id}`} app={app} offer={offersById[top.id]} dispatch={dispatch} go={go} back={back} toast={toast} />;
   } else if (top?.screen === "notifications") {
     pushed = <Notifications items={notifs} dispatch={dispatch} go={go} back={back} />;
+  } else if (top?.screen === "candidate") {
+    const c = candidates.find((x) => x.key === top.key);
+    if (c) pushed = <CandidateDetail key={c.key} c={c} dispatch={dispatch} back={back} toast={toast} />;
+  } else if (top?.screen === "publish") {
+    pushed = <PublishOffer company={state.company} dispatch={dispatch} back={back} go={go} toast={toast} />;
+  }
+
+  // Changer de côté ramène à l'accueil de ce côté.
+  useEffect(() => {
+    setTab("home");
+    setStack((s) => {
+      if (s.length) window.history.go(-s.length);
+      return [];
+    });
+  }, [state.role]);
+
+  const tabs = isEmployer ? EMPLOYER_TABS : TABS;
+  let content;
+  if (!state.role) {
+    content = <RoleChoice onPick={(role) => dispatch({ type: "setRole", role })} />;
+  } else if (!isEmployer && !state.onboarded) {
+    content = <Onboarding profile={state.profile} onBack={() => dispatch({ type: "setRole", role: null })} onDone={(profile) => dispatch({ type: "onboard", profile })} />;
+  } else if (isEmployer && !state.employerOnboarded) {
+    content = <EmployerOnboarding company={state.company} onBack={() => dispatch({ type: "setRole", role: null })} onDone={(company) => dispatch({ type: "onboardEmployer", company })} />;
   }
 
   const app = (
     <div className="app" id="sz-app">
       <div className="app__bg" aria-hidden="true" />
-      {!state.onboarded ? (
-        <Onboarding profile={state.profile} onDone={(profile) => dispatch({ type: "onboard", profile })} />
-      ) : (
+      {content || (
         <>
           <main className="viewport" ref={viewport} aria-hidden={!!pushed} inert={pushed ? "" : undefined}>
-            {tab === "home" && <Home state={state} offers={offers} notifCount={unread} go={go} onSave={onSave} />}
-            {tab === "explore" && <Explore state={state} offers={offers} go={go} onSave={onSave} preset={explore.preset} focus={explore.focus} />}
-            {tab === "applications" && <Applications state={state} offersById={offersById} go={go} onSave={onSave} />}
-            {tab === "profile" && <Profile state={state} dispatch={dispatch} toast={toast} />}
+            {!isEmployer && tab === "home" && <Home state={state} offers={offers} notifCount={unread} go={go} onSave={onSave} />}
+            {!isEmployer && tab === "explore" && <Explore state={state} offers={offers} go={go} onSave={onSave} preset={explore.preset} focus={explore.focus} />}
+            {!isEmployer && tab === "applications" && <Applications state={state} offersById={offersById} go={go} onSave={onSave} />}
+            {!isEmployer && tab === "profile" && <Profile state={state} dispatch={dispatch} toast={toast} />}
+            {isEmployer && tab === "home" && <EmployerHome company={state.company} offers={myOffers} candidates={candidates} go={go} />}
+            {isEmployer && tab === "offers" && <EmployerOffers offers={myOffers} candidates={candidates} go={go} />}
+            {isEmployer && tab === "candidates" && <Candidates candidates={candidates} offers={myOffers} go={go} preset={candPreset} />}
+            {isEmployer && tab === "profile" && <EmployerProfile company={state.company} dispatch={dispatch} toast={toast} />}
           </main>
 
           {pushed && <div className="pushed">{pushed}</div>}
 
           {!pushed && (
             <nav className="tabbar glass-strong" aria-label="Navigation principale">
-              {TABS.map((t) => (
+              {tabs.map((t) => (
                 <button key={t.id} type="button" className="tabbar__item" aria-current={tab === t.id ? "page" : undefined} onClick={() => switchTab(t.id)}>
                   <Icon name={t.icon} size={22} strokeWidth={tab === t.id ? 2.2 : 1.8} />
                   <span>{t.label}</span>
                   {t.id === "applications" && state.apps.some((a) => a.status === "entretien") && <i className="tabbar__dot" aria-label="Entretien à venir" />}
+                  {isEmployer && t.id === "candidates" && candidates.some((c) => c.status === "envoyee") && <i className="tabbar__dot" aria-label="Nouvelles candidatures" />}
                 </button>
               ))}
             </nav>
@@ -151,10 +196,10 @@ export default function App() {
         <h1>Saisonia</h1>
         <p className="intro__lead">L'application qui réunit les stages, alternances, jobs d'été et saisonniers proposés aux jeunes d'Auvergne par les entreprises locales.</p>
         <ol className="intro__try">
-          <li>Personnalise ton profil au lancement</li>
-          <li>Filtre les offres et ouvre une fiche</li>
-          <li>Postule, puis suis ta candidature</li>
-          <li>Simule la réponse de l'entreprise</li>
+          <li>Choisis ton côté : jeune ou entreprise</li>
+          <li>Côté jeune : crée ton profil, trouve une offre compatible, postule</li>
+          <li>Passe côté entreprise : ta candidature arrive, classée par l'algorithme</li>
+          <li>Propose un entretien, puis repasse côté jeune pour voir la réponse</li>
         </ol>
         <p className="intro__fine">Projet de création d'entreprise accompagné par PEPITE. Données fictives : aucune offre, entreprise ou personne réelle.</p>
       </aside>

@@ -1,29 +1,25 @@
 import { useState } from "react";
-import { CONTRACTS, HOME_CITIES, LEVELS, toggle } from "../data.js";
-import { Icon } from "../components/ui.jsx";
+import { AVAILABILITY, CONTRACTS, HOME_CITIES, LEVELS, SKILLS, toggle } from "../data.js";
+import { Chip, Icon } from "../components/ui.jsx";
 import logo from "../assets/logo.png";
 
-// Premier lancement : 4 étapes courtes pour personnaliser les offres dès l'arrivée.
-export default function Onboarding({ profile, onDone }) {
+// Premier lancement : 5 étapes courtes. Chaque réponse sert à l'algorithme qui trie les offres.
+export default function Onboarding({ profile, onDone, onBack }) {
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState(profile);
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
-  const last = 3;
+  const last = 4;
   const canNext = step !== 1 || (draft.firstName.trim() && draft.age >= 14);
 
   return (
     <div className="onb">
       <div className="onb__glow" aria-hidden="true" />
       <header className="onb__top">
-        {step > 0 ? (
-          <button type="button" className="icon-btn icon-btn--glass" onClick={() => setStep(step - 1)} aria-label="Étape précédente">
-            <Icon name="back" size={20} />
-          </button>
-        ) : (
-          <span />
-        )}
+        <button type="button" className="icon-btn icon-btn--glass" onClick={() => (step > 0 ? setStep(step - 1) : onBack())} aria-label={step > 0 ? "Étape précédente" : "Retour au choix"}>
+          <Icon name="back" size={20} />
+        </button>
         <ol className="onb__dots" aria-label={`Étape ${step + 1} sur ${last + 1}`}>
-          {[0, 1, 2, 3].map((i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <li key={i} className={i <= step ? "is-on" : ""} />
           ))}
         </ol>
@@ -113,6 +109,21 @@ export default function Onboarding({ profile, onDone }) {
               <span>Jusqu'à <strong>{draft.radius} km</strong></span>
               <input type="range" min="5" max="150" step="5" value={draft.radius} onChange={(e) => set({ radius: Number(e.target.value) })} />
             </label>
+          </div>
+        )}
+
+        {step === 4 && (
+          <div>
+            <h1>Tes atouts</h1>
+            <p className="lead">L'algorithme compare tes compétences à celles demandées par les entreprises.</p>
+            <p className="label">Compétences</p>
+            <div className="chips">
+              {SKILLS.map((s) => <Chip key={s} small active={draft.skills.includes(s)} onClick={() => set({ skills: toggle(draft.skills, s) })}>{s}</Chip>)}
+            </div>
+            <p className="label">Disponibilités</p>
+            <div className="chips">
+              {AVAILABILITY.map((a) => <Chip key={a} small active={draft.availability.includes(a)} onClick={() => set({ availability: toggle(draft.availability, a) })}>{a}</Chip>)}
+            </div>
           </div>
         )}
       </div>

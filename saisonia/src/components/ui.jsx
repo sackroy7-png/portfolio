@@ -23,6 +23,9 @@ const PATHS = {
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
   spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18",
   info: "M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Zm0-10v6m0-9.5v.5",
+  plus: "M12 5v14M5 12h14",
+  users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a6 6 0 0 0-4-5.6",
+  store: "M4 9h16l-1.5-5h-13zM5 9v11h14V9M9 20v-6h6v6",
 };
 
 export function Icon({ name, size = 22, fill = false, strokeWidth = 1.8 }) {
@@ -94,7 +97,7 @@ export function StatusPill({ status }) {
 
 /* ------------------------------------------------------------ Carte offre */
 
-export function OfferCard({ offer, onOpen, saved, onSave, applied, variant = "row", reason }) {
+export function OfferCard({ offer, onOpen, saved, onSave, applied, variant = "row", reason, pct }) {
   return (
     <article className={`offer offer--${variant}`}>
       <button type="button" className="offer__hit" onClick={() => onOpen(offer.id)} aria-label={`${offer.title}, ${offer.company}, ${offer.city}`} />
@@ -126,9 +129,36 @@ export function OfferCard({ offer, onOpen, saved, onSave, applied, variant = "ro
         {offer.flexible && <span className="badge">Horaires flexibles</span>}
         <span className="badge">Dès {offer.minAge} ans</span>
         {applied && <span className="badge badge--ok">Postulé</span>}
+        {pct !== undefined && <ScoreBadge pct={pct} />}
       </div>
       {reason && <p className="offer__reason"><Icon name="spark" size={14} /> {reason}</p>}
     </article>
+  );
+}
+
+/* ------------------------------------------------------- Compatibilité */
+
+// Pastille « 80 % » : la couleur suit le score.
+export function ScoreBadge({ pct }) {
+  const tone = pct >= 80 ? "high" : pct >= 60 ? "mid" : "low";
+  return <span className={`score-badge score-badge--${tone}`}>{pct} % compatible</span>;
+}
+
+// Le détail de l'algorithme : score et les 5 critères, validés ou non.
+export function ScoreBlock({ result, title }) {
+  return (
+    <section className="score-block glass" aria-label={`${title} : ${result.pct} %`}>
+      <div className="score-block__head">
+        <div className="score-ring" style={{ "--pct": result.pct }}><span>{result.pct} %</span></div>
+        <div>
+          <h2>{title}</h2>
+          <p className="muted small">5 critères, 20 points chacun : âge, niveau, contrat, distance, compétences.</p>
+        </div>
+      </div>
+      <ul className="fit">
+        {result.criteria.map((c) => <li key={c.key} className={c.ok ? "ok" : ""}>{c.label}</li>)}
+      </ul>
+    </section>
   );
 }
 

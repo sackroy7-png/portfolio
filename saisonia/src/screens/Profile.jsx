@@ -77,6 +77,7 @@ export default function Profile({ state, dispatch, toast }) {
 
       <p className="group-title">Prototype</p>
       <div className="inset">
+        <button type="button" className="row row--accent" onClick={() => dispatch({ type: "setRole", role: "entreprise" })}><span>🏪 Passer côté entreprise</span><Icon name="chevron" size={16} /></button>
         <button type="button" className="row" onClick={() => dispatch({ type: "replayOnboarding" })}><span>Revoir l'introduction</span><Icon name="chevron" size={16} /></button>
         <button type="button" className="row row--danger" onClick={() => { dispatch({ type: "reset" }); toast("Démo réinitialisée"); }}>Réinitialiser la démo</button>
       </div>

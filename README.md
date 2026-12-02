@@ -55,16 +55,23 @@ et affiché dans un cadre de téléphone sur la page projet du portfolio (`?embe
 saisonia/
   index.html               entrée du site (deuxième page du build Vite)
   src/App.jsx              navigation : onglets, écrans empilés, retour navigateur
-  src/store.js             profil, candidatures, favoris (localStorage du visiteur)
-  src/data.js              villes, contrats, distance, règle « cette offre te correspond »
-  src/screens/             Onboarding, Accueil, Rechercher, Fiche offre, Candidatures, Profil
+  src/store.js             état partagé jeune + entreprise (localStorage du visiteur)
+  src/match.js             l'algorithme : score de compatibilité sur 5 critères (testé : npm run test:saisonia)
+  src/employer.js          offres et candidatures vues par l'entreprise, classées par score
+  src/data.js              villes, contrats, distance
+  src/screens/             Choix du côté, Onboarding, Accueil, Rechercher, Fiche offre, Candidatures, Profil
+  src/screens/employer/    Inscription entreprise, Accueil, Mes offres, Publier, Candidats, Fiche candidat
   src/components/ui.jsx    icônes, cartes, panneaux, étapes de suivi
   src/styles.css           interface style iOS, effets « Liquid Glass »
-src/content/saisonia-offres.json   15 offres fictives (partagées)
+src/content/saisonia-offres.json      15 offres fictives (partagées)
+src/content/saisonia-entreprise.json  entreprise de démo, 1 offre et 6 candidats fictifs
 ```
 
 Parcours : introduction personnalisée (âge, niveau, contrats, ville) → accueil « Pour toi » →
 recherche et filtres → fiche avec âge minimum et « Pourquoi cette offre » → candidature en 2 étapes →
 écran de confirmation → suivi (envoyée, vue, entretien, réponse) avec simulation de la réponse →
-notifications, favoris, profil modifiable. Rien n'est envoyé à un serveur ; distances à vol d'oiseau,
-rémunérations indicatives. Hors périmètre : espace entreprise, authentification, paiement, messagerie.
+notifications, favoris, profil modifiable. Côté entreprise (choix au premier écran, ou « Passer côté
+entreprise » dans le Profil) : inscription en 3 étapes → accueil avec chiffres → publier une offre en
+3 étapes (visible côté jeune) → candidats classés par score → fiche candidat (entretien, retenir, refuser),
+dont la réponse arrive côté jeune. Rien n'est envoyé à un serveur ; distances à vol d'oiseau,
+rémunérations indicatives. Hors périmètre : authentification, paiement, messagerie.

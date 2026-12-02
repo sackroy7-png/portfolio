@@ -1,0 +1,48 @@
+{
+  "_note": "Données fictives du prototype Saisonia (côté entreprise) : entreprise, offre et candidats inventés.",
+  "company": {
+    "name": "Altitude Sport Riom",
+    "sector": "Commerce",
+    "about": "Magasin indépendant spécialisé randonnée et trail.",
+    "city": "Riom",
+    "contracts": ["Job d'été", "Job étudiant"]
+  },
+  "offers": [
+    {
+      "id": 101,
+      "title": "Vendeur·se rayon running (samedis)",
+      "company": "Altitude Sport Riom",
+      "companyAbout": "Magasin indépendant spécialisé randonnée et trail.",
+      "city": "Riom",
+      "contract": "Job étudiant",
+      "domain": "Commerce",
+      "levels": ["Première / Terminale", "Bac +1 / +2", "Bac +3 et plus"],
+      "minAge": 16,
+      "season": "Toute l'année",
+      "dates": "Dès que possible",
+      "pay": "11,88 € brut / h",
+      "hours": "Le samedi, 8 h",
+      "flexible": false,
+      "skills": ["Vente", "Sport", "Accueil client"],
+      "missions": ["Conseiller sur les chaussures de running", "Ranger le rayon", "Encaisser"],
+      "featured": false,
+      "isNew": false,
+      "posted": "il y a 5 jours"
+    }
+  ],
+  "candidates": [
+    { "id": "c1", "offerId": 2, "status": "envoyee", "when": "Aujourd'hui", "message": "Je fais du trail depuis 3 ans, j'adorerais conseiller les clients.",
+      "profile": { "firstName": "Inès", "age": 18, "level": "Première / Terminale", "formation": "Terminale générale", "city": "Riom", "radius": 20, "wanted": ["Job d'été"], "skills": ["Vente", "Sport", "Accueil client"], "availability": ["Été"] } },
+    { "id": "c2", "offerId": 2, "status": "envoyee", "when": "Hier", "message": "",
+      "profile": { "firstName": "Hugo", "age": 20, "level": "Bac +1 / +2", "formation": "BUT TC", "city": "Clermont-Ferrand", "radius": 30, "wanted": ["Job d'été", "Job étudiant"], "skills": ["Vente", "Anglais"], "availability": ["Été", "Week-ends"] } },
+    { "id": "c3", "offerId": 2, "status": "vue", "when": "Il y a 3 jours", "message": "Disponible tout l'été, j'habite à côté.",
+      "profile": { "firstName": "Manon", "age": 16, "level": "Seconde", "formation": "Seconde générale", "city": "Riom", "radius": 10, "wanted": ["Job d'été"], "skills": ["Accueil client"], "availability": ["Été"] } },
+    { "id": "c4", "offerId": 2, "status": "refusee", "when": "Il y a 6 jours", "message": "",
+      "profile": { "firstName": "Kevin", "age": 21, "level": "Bac +1 / +2", "formation": "BTS MCO", "city": "Vichy", "radius": 20, "wanted": ["Saisonnier"], "skills": ["Caisse"], "availability": ["Été"] } },
+    { "id": "c5", "offerId": 101, "status": "entretien", "when": "Il y a 4 jours", "message": "Je cours en club, je connais bien les chaussures.",
+      "interview": { "when": "Samedi 12 déc. · 10 h", "where": "Au magasin" },
+      "profile": { "firstName": "Yanis", "age": 17, "level": "Première / Terminale", "formation": "Bac pro commerce", "city": "Clermont-Ferrand", "radius": 25, "wanted": ["Job étudiant"], "skills": ["Vente", "Sport"], "availability": ["Week-ends"] } },
+    { "id": "c6", "offerId": 101, "status": "envoyee", "when": "Hier", "message": "",
+      "profile": { "firstName": "Camille", "age": 19, "level": "Bac +1 / +2", "formation": "L1 STAPS", "city": "Clermont-Ferrand", "radius": 20, "wanted": ["Job étudiant", "Stage"], "skills": ["Sport", "Anglais"], "availability": ["Week-ends", "Soirs"] } }
+  ]
+}

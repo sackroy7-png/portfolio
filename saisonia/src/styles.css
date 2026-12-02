@@ -2182,3 +2182,222 @@ input[type="range"] {
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------- Choix du côté */
+
+.role-choice {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.role-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 22px;
+  text-align: left;
+  transition: transform 0.2s var(--spring);
+}
+
+.role-card:active {
+  transform: scale(0.98);
+}
+
+.role-card__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--blue-soft);
+  font-size: 26px;
+}
+
+.role-card strong {
+  display: block;
+  font-size: 18px;
+}
+
+.role-card small {
+  display: block;
+  margin-top: 2px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------- Compatibilité */
+
+.score-badge {
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.score-badge--high { background: rgba(31, 138, 76, 0.14); color: var(--ok); }
+.score-badge--mid { background: var(--blue-soft); color: var(--blue-ink); }
+.score-badge--low { background: rgba(118, 118, 128, 0.12); color: var(--secondary); }
+
+.score-block {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--radius);
+}
+
+.score-block__head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.score-block h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.score-ring {
+  --pct: 0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: conic-gradient(var(--blue) calc(var(--pct) * 1%), rgba(118, 118, 128, 0.18) 0);
+}
+
+.score-ring span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--label);
+}
+
+/* ------------------------------------------------------- Côté entreprise */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi {
+  display: grid;
+  gap: 2px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  text-align: left;
+}
+
+.kpi strong {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--blue-ink);
+}
+
+.kpi span {
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+
+.cand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.cand__main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.cand__main strong {
+  font-size: 16px;
+}
+
+.cand__main small {
+  overflow: hidden;
+  color: var(--secondary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cand__offer {
+  color: var(--blue-ink) !important;
+}
+
+.cand__side {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.eoffer {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.eoffer strong {
+  font-size: 17px;
+}
+
+.eoffer small {
+  color: var(--secondary);
+}
+
+.eoffer__top,
+.eoffer__foot {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.eoffer__foot {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.eoffer__foot > :first-child {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: auto;
+}
+
+.banner--info {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  font-weight: 600;
+}
+
+.row--accent {
+  color: var(--blue-ink);
+  font-weight: 600;
+}
+
+.pad-x-btn {
+  margin-bottom: 8px;
+}
