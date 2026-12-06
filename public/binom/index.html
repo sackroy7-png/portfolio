@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binom · Prototype</title>
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<meta name="theme-color" content="#FBF3E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Binom">
+<meta name="description" content="Prototype de l’appli Binom, un dispositif de la Ville de Moulins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, simple, lisible à tout âge — un vrai produit municipal qui ne ressemble pas à un formulaire.
+   IDEA: le prototype cliquable de l'appli Binom, posé dans un téléphone comme un objet en papier découpé.
+   PICTURE: le téléphone lui-même, au centre, avec les personnages-pilules de la marque.
+   COLOUR and TYPE: fond papier #FBF3E3, vert/jaune/orange/bleu/rose/ciel de Binom ; Londrina Solid pour les titres, DM Sans pour le texte.
+   LAYOUT: téléphone à droite, notice courte et sommaire des écrans à gauche ; plein écran sur mobile. */
+:root{color-scheme:light dark;--bg:light-dark(#F3E8D3,#1d1f24);--side:light-dark(#22252B,#F3E8D3);--side2:light-dark(#5a5048,#b9b0a2);
+--p:#FBF3E3;--p2:#F3E8D3;--e:#22252B;--t:#5a5048;--v:#3A9C5D;--j:#FFC22D;--o:#F25A1F;--b:#1268CC;--r:#F7A2A4;--c:#A8CBEA;--line:#E6DAC3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--e);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.lo{font-family:'Londrina Solid','Arial Black',sans-serif;font-weight:900;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,96px);padding:40px max(5vw,16px)}
+.side{max-width:380px;color:var(--side)}
+.side img.ic{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.side h1{font-size:46px;margin:22px 0 10px}
+.side p{color:var(--side2);font-size:16px}
+.side .mark{font-size:13px;margin-top:10px;opacity:.8}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.jump button{padding:9px 14px;border-radius:22px;border:2px solid currentColor;font-weight:700;font-size:14px;color:var(--side);min-height:40px}
+.jump button.on{background:var(--side);color:var(--bg)}
+.phone{width:390px;height:844px;border-radius:56px;background:#22252B;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25),0 0 0 2px #3a3d44 inset;flex:none;position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:118px;height:32px;border-radius:18px;background:#22252B;z-index:5}
+#app{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--p);color:var(--e);display:flex;flex-direction:column;font-size:15px}
+#app.big{font-size:18px}
+@media(max-width:820px){.st{visibility:hidden;height:max(16px,env(safe-area-inset-top))}.tabs{padding-bottom:max(12px,env(safe-area-inset-bottom))}.side{display:none}.stage{padding:0}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}.phone::before{display:none}#app{border-radius:0}}
+</style>
+<main class="stage">
+  <section class="side">
+    <img class="ic" src="icone.png" alt="Icône de l’appli Binom">
+    <h1>Le prototype Binom</h1>
+    <p>L’appli du dispositif de la Ville de Moulins. Tout est cliquable : inscris-toi, découvre ton binôme, écris-lui, rejoins ta grappe, inscris-toi aux rendez-vous et propose un coup de main.</p>
+    <div class="jump" id="jump"></div>
+    <p class="mark">Prototype de démonstration : les personnes et les rendez-vous sont fictifs.</p>
+  </section>
+  <div class="phone"><div id="app" aria-live="polite"></div></div>
+</main>
+
+<style>
+.st{height:54px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-weight:700;font-size:14px}
+.body{flex:1;overflow-y:auto;padding:8px 22px 24px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
+.back{width:44px;height:44px;border-radius:22px;background:#fff;font-size:20px;font-weight:800;box-shadow:0 2px 0 var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--o)}
+.over{font-size:.8em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t)}
+.h{font-size:2.05em;margin:4px 0 8px}
+.sub{color:var(--t)}
+.btn{display:block;width:100%;min-height:54px;border-radius:28px;background:var(--o);color:#fff;font-weight:800;font-size:1.05em;margin-top:14px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--e)}
+.btn.dark{background:var(--e);color:var(--p)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 3px 0 var(--line);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:9px 15px;border-radius:22px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.93em;min-height:42px}
+.chip.on{background:var(--e);border-color:var(--e);color:var(--p)}
+.tag{display:inline-block;padding:3px 11px;border-radius:14px;font-weight:700;font-size:.8em;background:var(--p2)}
+.pill{position:relative;display:inline-flex;justify-content:center;flex:none}
+.pill svg{position:absolute}
+label.f{display:block;font-weight:800;margin-top:16px;font-size:.93em}
+input.in,select.in,textarea.in{width:100%;margin-top:6px;padding:13px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--e)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1}
+.muted{color:var(--t);font-size:.88em}
+</style>
+
+<style>
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 6px 22px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#9a8f82;min-height:48px}
+.tabs i{width:24px;height:30px;border-radius:12px 12px 6px 6px;background:var(--line);display:block}
+.tabs .on{color:var(--o)}.tabs .on i{background:var(--o)}
+.hello{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:44px;height:44px;border-radius:22px;background:var(--b);color:#fff;font-weight:800}
+.next{border-radius:24px;padding:18px;color:#fff;margin-top:14px;position:relative;overflow:hidden}
+.next h3{font-size:1.6em;margin:4px 0}
+.count{display:flex;gap:8px;margin-top:10px}
+.count div{background:rgba(255,255,255,.2);border-radius:14px;padding:6px 10px;text-align:center}
+.count b{display:block;font-family:'Londrina Solid';font-size:1.6em;line-height:1}
+.ev{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:#fff;margin-top:10px;box-shadow:0 3px 0 var(--line);width:100%;text-align:left}
+.ev .d{width:56px;flex:none;text-align:center;border-radius:14px;padding:6px 0;color:#fff}
+.ev .d b{display:block;font-family:'Londrina Solid';font-size:1.7em;line-height:1}
+.ev .d span{font-size:.72em;font-weight:800;text-transform:uppercase}
+.ev h4{font-size:1em;font-weight:800;line-height:1.25}
+.go{margin-top:8px;padding:6px 12px;border-radius:16px;font-weight:800;font-size:.82em;border:2px solid var(--e);min-height:36px}
+.go.on{background:var(--v);border-color:var(--v);color:#fff}
+.seg{display:flex;background:#fff;border-radius:22px;padding:4px;margin-top:10px;box-shadow:0 2px 0 var(--line)}
+.seg button{flex:1;padding:9px 6px;border-radius:18px;font-weight:800;font-size:.85em;min-height:40px}
+.seg .on{background:var(--e);color:var(--p)}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.m{max-width:80%;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 2px 0 var(--line)}
+.m.me{align-self:flex-end;background:var(--b);color:#fff;border-bottom-right-radius:6px;box-shadow:none}
+.m.them{border-bottom-left-radius:6px}
+.m small{display:block;font-weight:800;font-size:.75em;opacity:.7}
+.send{flex:none;display:flex;gap:8px;padding:10px 14px 26px;background:var(--p);border-top:1px solid var(--line)}
+.send input{flex:1;padding:12px 14px;border-radius:22px;border:2px solid var(--line);font:inherit;font-size:16px;background:#fff}
+.send button{width:48px;height:48px;border-radius:24px;background:var(--o);color:#fff;font-weight:800;font-size:20px}
+.sheet{position:absolute;inset:0;background:rgba(34,37,43,.45);display:flex;align-items:flex-end;z-index:10;animation:fade .2s}
+.sheet>div{background:var(--p);width:100%;border-radius:28px 28px 0 0;padding:22px 22px 30px;max-height:88%;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px)}}@keyframes fade{from{opacity:0}}
+.bc{border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.12);position:relative}
+.bounce{animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--e);color:var(--p);padding:12px 16px;border-radius:16px;font-weight:700;z-index:20;animation:up .2s}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s}
+.sw.on{background:var(--v)}.sw.on::after{left:25px}
+</style>
+
+<script>
+const C={v:'#3A9C5D',j:'#FFC22D',o:'#F25A1F',b:'#1268CC',r:'#F7A2A4',c:'#A8CBEA',e:'#22252B',p:'#FBF3E3'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dark=col=>[C.b,C.o,C.v,C.e].includes(col);
+const pill=(col,w=44,h=56,extra='')=>`<span class="pill" style="width:${w}px;height:${h}px;background:${col};border-radius:${w/2}px ${w/2}px ${Math.round(w*.22)}px ${Math.round(w*.22)}px;${extra}"><svg style="top:${Math.round(w*.42)}px" width="${Math.round(w*.5)}" height="${Math.round(w*.18)}" viewBox="0 0 40 12"><path d="M4 3q5 6 10 0M24 3q5 6 10 0" stroke="${dark(col)?C.p:C.e}" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>`;
+
+const ENVIES=['Vélo','Randonnée','Bords de l’Allier','Cuisine','Jardinage','Jeux de société','Culture','Musique','Sport','Bénévolat','Histoire de Moulins','Bricolage'];
+const QUARTIERS=['Centre-ville','La gare','Moulins Sud','Moulins Nord','Rive gauche'];
+const QCOL={'Centre-ville':C.o,'La gare':C.j,'Moulins Sud':C.v,'Moulins Nord':C.b,'Rive gauche':C.r};
+const MATCH={
+ nouveau:{nom:'Gérard',age:68,col:C.j,bio:'Moulinois depuis toujours, ancien cheminot. Connaît chaque rue du centre historique.',envies:['Vélo','Randonnée','Bords de l’Allier','Jardinage','Histoire de Moulins'],
+  lignes:['Bienvenue à Moulins ! On se retrouve au dimanche découverte ?','Je t’emmène faire le tour des bords de l’Allier à vélo, si tu veux.','Le club de vélo sort le samedi matin, je t’y accompagne la première fois.','Pense au café Binom samedi, il y a toujours du monde.']},
+ ancien:{nom:'Yasmine',age:26,col:C.c,bio:'Arrivée de Lyon en août pour un poste d’infirmière. Ne connaît encore personne à Moulins.',envies:['Cuisine','Culture','Musique','Randonnée','Jeux de société'],
+  lignes:['Merci de m’accueillir, je ne connais encore personne ici !','Tu me conseilles un endroit pour courir le soir ?','Avec plaisir pour l’atelier cuisine, je ramène un dessert.','À samedi au café Binom alors !']}
+};
+const EVENTS=[
+ {id:'e1',tf:0,d:'5',m:'sept.',col:C.j,t:'Café Binom',l:'Bar partenaire, place du marché · 10 h',x:'Sans inscription : on passe, on boit un café, on discute.'},
+ {id:'e2',tf:1,d:'13',m:'sept.',col:C.v,t:'Le dimanche découverte',l:'Centre-ville · 10 h – 17 h',x:'Rencontre avec ton binôme, balade en ville, repas de grappe et village des associations.'},
+ {id:'e3',tf:0,d:'3',m:'oct.',col:C.j,t:'Café Binom',l:'Bar partenaire, place du marché · 10 h',x:'Le rendez-vous du premier samedi du mois.'},
+ {id:'e4',tf:0,d:'14',m:'oct.',col:C.r,t:'Atelier réparation vélo',l:'Tiers-lieu du centre-ville · 18 h',x:'Animé par Gérard. Apporte ton vélo, on s’occupe du reste.'},
+ {id:'e5',tf:0,d:'25',m:'oct.',col:C.c,t:'Balade sur les bords de l’Allier',l:'Départ pont Régemortes · 14 h',x:'Une boucle tranquille de 6 km, ouverte à toutes les grappes.'},
+ {id:'e6',tf:0,d:'19',m:'nov.',col:C.r,t:'Atelier cuisine de saison',l:'Chez Béatrice · 18 h 30',x:'Velouté de potiron et tarte aux pommes. 8 places.'},
+ {id:'e7',tf:1,d:'10',m:'janv.',col:C.b,t:'La galette des grappes',l:'Salle polyvalente · 15 h',x:'Toutes les grappes se retrouvent au chaud pour partager la galette et faire le point sur l’année.'},
+ {id:'e8',tf:0,d:'6',m:'févr.',col:C.c,t:'Sortie match de volley',l:'Gymnase · 20 h · tarif réduit Ville',x:'Places à tarif réduit grâce à la Ville de Moulins.'},
+ {id:'e9',tf:1,d:'30',m:'mai',col:C.o,t:'« Salut voisin ! »',l:'Plaine de jeux des Champins · dès 10 h',x:'Marche des grappes, grande tablée au bord de l’Allier, défis inter-grappes. Apporte un plat, repars avec un voisin.'}
+];
+const S={screen:'welcome',ville:'Moulins',prenom:'Thomas',statut:'nouveau',quartier:'Centre-ville',envies:new Set(['Vélo','Bords de l’Allier']),tab:'home',
+ chat:[],grappe:[{w:'Béatrice',c:C.r,t:'Bonjour à tous ! Je prépare l’atelier cuisine du 19 novembre, qui vient ?'},{w:'Inès',c:C.c,t:'Moi ! Je ramène des pommes du marché 🍎'},{w:'Gérard',c:C.j,t:'Je serai là. Bienvenue aux nouveaux de la grappe !'}],
+ filt:'tout',going:new Set(['e2','e9']),sheet:null,simple:false,toast:'',
+ helps:[{id:'h1',w:'Béatrice',c:C.r,t:'Arroser mes tomates',x:'Du 12 au 19 juillet, je pars chez ma fille.',mine:false,taken:false},{id:'h2',w:'Gérard',c:C.j,t:'Covoiturage au marché',x:'Samedi 9 h, 2 places dans ma voiture.',mine:false,taken:false},{id:'h3',w:'Inès',c:C.c,t:'Monter une étagère',x:'J’ai la perceuse, il me manque deux bras !',mine:false,taken:false}]};
+const app=document.getElementById('app');
+const M=()=>MATCH[S.statut];
+const common=()=>M().envies.filter(e=>S.envies.has(e));
+const status=`<div class="st"><span>9:41</span><span>●●● ▮</span></div>`;
+const dots=n=>`<div class="dots">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const topbar=(back,n)=>`<div class="top"><button class="back" data-go="${back}" aria-label="Retour">‹</button>${n?dots(n):''}<span style="width:44px"></span></div>`;
+</script>
+
+<script>
+{
+const V={};
+V.welcome=()=>`${status}<div class="body" style="display:flex;flex-direction:column;text-align:center">
+<img src="logo.png" alt="Binom" style="width:250px;margin:34px auto 0">
+<h1 class="h" style="font-size:2.3em;margin-top:22px">Trouve ton<br>meilleur voisin</h1>
+<p class="sub">Nouveau à ${esc(S.ville)} ou installé depuis toujours ? Binom te met en lien avec un voisin d’une autre génération.</p>
+<div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:auto 0 0;padding-top:24px">${pill(C.b,64,150)}${pill(C.o,56,104,'animation-delay:.2s')}${pill(C.j,62,132)}${pill(C.v,50,86)}${pill(C.r,58,118)}</div>
+<button class="btn" data-go="ville">Je m’inscris</button><button class="btn ghost" data-go="home">J’ai déjà un compte</button>
+<p class="over" style="margin-top:10px">Un service de la Ville de ${esc(S.ville)}</p></div>`;
+V.ville=()=>`${status}<div class="body">${topbar('welcome',1)}
+<p class="over">Étape 1 sur 3</p><h2 class="h">Choisis ta ville</h2><p class="sub">Binom est un dispositif proposé par ta mairie.</p>
+${[['Moulins','Ville pilote · 5 grappes',C.o,1],['Yzeure','Moulins Communauté',C.v,1],['Vichy','Bientôt disponible',C.b,0],['Montluçon','Bientôt disponible',C.r,0]].map(([n,s,c,ok])=>`<button class="card row" style="width:100%;text-align:left;${S.ville===n?'outline:3px solid var(--o)':''};${ok?'':'opacity:.55'}" ${ok?`data-ville="${n}"`:'disabled'}>
+<span style="width:46px;height:46px;border-radius:23px;background:${c};flex:none"></span><span class="grow"><b style="font-size:1.1em">${n}</b><br><span class="muted">${s}</span></span>${S.ville===n?'<b style="color:var(--o)">✓</b>':ok?'':'<span class="tag">Bientôt</span>'}</button>`).join('')}
+<button class="btn" data-go="profil">Continuer</button></div>`;
+V.profil=()=>`${status}<div class="body">${topbar('ville',2)}
+<p class="over">Étape 2 sur 3</p><h2 class="h">Parle-nous de toi</h2>
+<label class="f" for="pn">Ton prénom</label><input class="in" id="pn" value="${esc(S.prenom)}" autocomplete="given-name">
+<p class="f" style="font-weight:800;margin-top:16px">Tu es…</p>
+<div class="chips"><button class="chip ${S.statut==='nouveau'?'on':''}" data-statut="nouveau">Nouveau à ${esc(S.ville)}</button><button class="chip ${S.statut==='ancien'?'on':''}" data-statut="ancien">Installé depuis longtemps</button></div>
+<p class="muted" style="margin-top:8px">${S.statut==='nouveau'?'On te présentera un habitant qui connaît bien la ville.':'Tu accueilleras un nouvel arrivant : merci !'}</p>
+<label class="f" for="qt">Ton quartier</label><select class="in" id="qt">${QUARTIERS.map(q=>`<option ${q===S.quartier?'selected':''}>${q}</option>`).join('')}</select>
+<button class="btn" data-go="envies">Continuer</button></div>`;
+V.envies=()=>`${status}<div class="body">${topbar('profil',3)}
+<p class="over">Étape 3 sur 3</p><h2 class="h">Qu’est-ce qui te fait envie ?</h2><p class="sub">Choisis au moins deux envies : on s’en sert pour trouver ton binôme.</p>
+<div class="chips">${ENVIES.map(e=>`<button class="chip ${S.envies.has(e)?'on':''}" data-envie="${e}">${e}</button>`).join('')}</div>
+<button class="btn" data-go="match" ${S.envies.size<2?'disabled':''}>Trouver mon binôme</button></div>`;
+V.match=()=>`${status}<div class="body" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+<div style="display:flex;justify-content:center;gap:14px;align-items:flex-end">${pill(C.b,74,130,'')}<span class="bounce" style="display:inline-flex">${pill(M().col,74,110)}</span></div>
+<h2 class="h" style="margin-top:28px">On cherche ton binôme…</h2><p class="sub">Un voisin de ${esc(S.quartier)}, d’une autre génération, avec des envies en commun.</p></div>`;
+V.found=()=>{const m=M(),cm=common();return `${status}<div class="body">
+<p class="over" style="margin-top:14px;text-align:center">Ton binôme</p>
+<div style="display:flex;justify-content:center;gap:12px;align-items:flex-end;margin-top:14px">${pill(C.b,70,120)}${pill(m.col,70,104)}</div>
+<h2 class="h" style="text-align:center;margin-top:16px">${esc(S.prenom)} & ${m.nom}</h2>
+<div class="card"><b style="font-size:1.15em">${m.nom}, ${m.age} ans</b><p class="muted" style="margin-top:4px">${m.bio}</p>
+<p style="font-weight:800;margin-top:12px">${cm.length?'Vos envies en commun':'Vos envies se complètent'}</p>
+<div class="chips" style="margin-top:6px">${(cm.length?cm:m.envies.slice(0,3)).map(e=>`<span class="tag" style="background:${cm.length?'var(--j)':'var(--p2)'}">${e}</span>`).join('')}</div></div>
+<div class="card row"><span class="tag" style="background:${QCOL[S.quartier]};color:${dark(QCOL[S.quartier])?'#fff':'#22252B'}">Grappe ${esc(S.quartier)}</span><span class="muted grow">5 binômes, 10 voisins</span></div>
+<button class="btn" data-hello>Dire bonjour à ${m.nom}</button><button class="btn ghost" data-go="home">Découvrir l’appli</button></div>`};
+window.V=V;
+}
+</script>
+
+<script>
+{
+const V=window.V;
+const tabs=()=>`<nav class="tabs">${[['home','Accueil'],['binome','Binôme'],['grappe','Grappe'],['agenda','Agenda'],['entraide','Entraide']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}"><i></i>${l}</button>`).join('')}</nav>`;
+const evRow=e=>`<div class="ev"><div class="d" style="background:${e.col};color:${dark(e.col)?'#fff':'#22252B'}"><b>${e.d}</b><span>${e.m}</span></div><div class="grow">${e.tf?'<span class="tag" style="background:var(--e);color:var(--p);margin-bottom:4px">Temps fort</span>':''}<h4>${e.t}</h4><p class="muted">${e.l}</p><p style="font-size:.88em;margin-top:4px">${e.x}</p><button class="go ${S.going.has(e.id)?'on':''}" data-go-ev="${e.id}">${S.going.has(e.id)?'✓ J’y vais':'Je participe'}</button></div></div>`;
+V.home=()=>{const m=M(),q=QCOL[S.quartier];const days=Math.max(0,Math.ceil((new Date(2027,4,30)-new Date())/864e5));return `${status}<div class="body">
+<div class="hello"><div><p class="muted">Bonjour</p><h2 style="font-size:1.9em">${esc(S.prenom)} !</h2></div><button class="avatar" data-sheet="moi" aria-label="Mon profil">${esc(S.prenom[0]||'?')}</button></div>
+<div class="next" style="background:var(--v);padding-right:96px"><p class="over" style="color:#fff;opacity:.85">Prochain rendez-vous</p><h3>Le dimanche découverte</h3><p>Dim. 13 sept. · centre-ville · avec ${m.nom}</p>
+<div style="position:absolute;right:14px;bottom:-8px;display:flex;gap:6px;align-items:flex-end">${pill(C.b,34,60)}${pill(m.col,34,48)}</div></div>
+<div class="next" style="background:var(--o)"><p class="over" style="color:#fff;opacity:.85">La grande fête</p><h3>« Salut voisin ! »</h3><p>30 mai · Les Champins</p><div class="count"><div><b>${days}</b>jours</div><div><b>5</b>grappes</div><div><b>${S.going.has('e9')?'✓':'?'}</b>inscrit</div></div></div>
+<div class="card"><div class="row"><b class="grow">Ma grappe · ${esc(S.quartier)}</b><button class="tag" data-tab="grappe" style="background:${q};color:${dark(q)?'#fff':'#22252B'}">Voir</button></div>
+<div style="display:flex;gap:6px;margin-top:12px;align-items:flex-end">${[C.b,m.col,C.r,C.c,C.v,C.j,C.o,C.c,C.r,C.b].map((c,i)=>pill(c,24,26+(i*7)%18)).join('')}</div></div>
+<div class="card row"><span style="font-size:1.6em">☕</span><span class="grow"><b>Café Binom</b><br><span class="muted">1er samedi du mois · sans inscription</span></span></div>
+</div>${tabs()}`};
+V.binome=()=>{const m=M();return `${status}<div class="body">
+<div class="row" style="margin-top:6px">${pill(m.col,48,60)}<div class="grow"><h2 style="font-size:1.6em">${m.nom}, ${m.age} ans</h2><p class="muted">Ton binôme depuis le 13 septembre</p></div><button class="tag" data-sheet="carte">Carte</button></div>
+<div class="msgs">${S.chat.length?S.chat.map(c=>`<div class="m ${c.me?'me':'them'}">${c.me?'':`<small>${m.nom}</small>`}${esc(c.t)}</div>`).join(''):`<p class="muted" style="text-align:center;margin-top:30px">Dis bonjour à ${m.nom} pour commencer.</p>`}</div>
+</div><form class="send" data-send="chat"><input name="t" placeholder="Écrire à ${m.nom}…" aria-label="Message" autocomplete="off"><button aria-label="Envoyer">➤</button></form>${tabs()}`};
+V.grappe=()=>{const q=QCOL[S.quartier];return `${status}<div class="body">
+<div class="next" style="background:${q};color:${dark(q)?'#fff':'#22252B'};margin-top:6px"><p class="over" style="color:inherit;opacity:.8">Ma grappe</p><h3>${esc(S.quartier)}</h3><p>5 binômes · 10 voisins</p></div>
+<div class="card"><b>Prochain atelier</b><p class="muted">19 nov. · Atelier cuisine de saison, chez Béatrice</p></div>
+<div class="msgs">${S.grappe.map(g=>`<div class="row" style="align-items:flex-end;gap:8px;${g.me?'justify-content:flex-end':''}">${g.me?'':pill(g.c,26,32)}<div class="m ${g.me?'me':'them'}">${g.me?'':`<small>${g.w}</small>`}${esc(g.t)}</div></div>`).join('')}</div>
+</div><form class="send" data-send="grappe"><input name="t" placeholder="Écrire à la grappe…" aria-label="Message à la grappe" autocomplete="off"><button aria-label="Envoyer">➤</button></form>${tabs()}`};
+V.agenda=()=>{const list=EVENTS.filter(e=>S.filt==='tout'||(S.filt==='tf'?e.tf:!e.tf));return `${status}<div class="body">
+<h2 class="h" style="margin-top:6px">Agenda</h2><p class="sub">${S.going.size} rendez-vous dans ton agenda.</p>
+<div class="seg">${[['tout','Tout'],['tf','Temps forts'],['petit','Petits rdv']].map(([k,l])=>`<button class="${S.filt===k?'on':''}" data-filt="${k}">${l}</button>`).join('')}</div>
+${list.map(evRow).join('')}</div>${tabs()}`};
+V.entraide=()=>`${status}<div class="body">
+<p class="over" style="margin-top:6px">Entre voisins</p><h2 class="h">Coups de main</h2><p class="sub">Demande ou propose un petit service à ta grappe.</p>
+<button class="btn" data-sheet="aide">+ Je demande un coup de main</button>
+${S.helps.map(h=>`<div class="card row" style="align-items:flex-start">${pill(h.c,40,50)}<div class="grow"><b>${esc(h.w)} · ${esc(h.t)}</b><p class="muted">${esc(h.x)}</p>${h.mine?'<span class="tag" style="margin-top:8px">Ta demande · en attente</span>':`<button class="go ${h.taken?'on':''}" data-help="${h.id}">${h.taken?'✓ Je m’en occupe':'Je peux aider'}</button>`}</div></div>`).join('')}
+</div>${tabs()}`;
+}
+</script>
+
+<script>
+{
+const V=window.V;
+const sheets={
+ carte:()=>{const m=M(),q=QCOL[S.quartier];return `<h3 style="font-size:1.6em">Ma carte de binôme</h3>
+<div class="bc" style="margin-top:16px"><div style="padding:18px 18px 70px"><img src="logo.png" alt="Binom" style="width:130px"><p class="over" style="margin-top:12px">Carte de binôme</p>
+<h3 style="font-size:2em">${esc(S.prenom)}<br>& ${m.nom}</h3></div>
+<div style="position:absolute;right:16px;bottom:46px;display:flex;gap:6px;align-items:flex-end">${pill(C.b,44,90)}${pill(m.col,42,70)}</div>
+<div style="background:${q};color:${dark(q)?'#fff':'#22252B'};padding:10px 120px 10px 18px;font-weight:800;font-size:.85em;letter-spacing:.05em">GRAPPE ${esc(S.quartier.toUpperCase())} · 2026-27</div></div>
+<p class="muted" style="margin-top:12px">Un dispositif de la Ville de ${esc(S.ville)}. Montre ta carte aux rendez-vous et chez les commerçants partenaires.</p>
+<button class="btn dark" data-close>Fermer</button>`},
+ aide:()=>`<h3 style="font-size:1.6em">Demander un coup de main</h3>
+<form data-aide><label class="f" for="at">De quoi as-tu besoin ?</label><input class="in" id="at" name="t" required placeholder="Ex. : porter un canapé" maxlength="60">
+<label class="f" for="ax">Quand ?</label><input class="in" id="ax" name="x" placeholder="Ex. : samedi matin" maxlength="80">
+<button class="btn">Envoyer à ma grappe</button><button type="button" class="btn ghost" data-close>Annuler</button></form>`,
+ moi:()=>`<h3 style="font-size:1.6em">Mon profil</h3>
+<div class="card"><b>${esc(S.prenom)}</b><p class="muted">${S.statut==='nouveau'?'Nouvel arrivant':'Binôme accueillant'} · ${esc(S.quartier)} · ${esc(S.ville)}</p></div>
+<button class="card row" style="width:100%;text-align:left" data-simple><span class="grow"><b>Mode simplifié</b><br><span class="muted">Textes plus grands, pour lire plus facilement</span></span><span class="sw ${S.simple?'on':''}"></span></button>
+<button class="card row" style="width:100%;text-align:left" data-sheet="carte"><span class="grow"><b>Ma carte de binôme</b></span>›</button>
+<button class="btn dark" data-close>Fermer</button><button class="btn ghost" data-reset>Recommencer la démo</button>`
+};
+const ORDER=[['welcome','Accueil'],['ville','Inscription'],['envies','Envies'],['found','Binôme trouvé'],['home','Appli · Accueil'],['binome','Binôme'],['grappe','Grappe'],['agenda','Agenda'],['entraide','Entraide']];
+const TABS=['home','binome','grappe','agenda','entraide'];
+let timer;
+function render(){
+ const k=S.screen==='app'?S.tab:S.screen;
+ app.innerHTML=V[k]()+(S.sheet?`<div class="sheet" data-bg><div role="dialog" aria-modal="true">${sheets[S.sheet]()}</div></div>`:'')+(S.toast?`<div class="toast">${esc(S.toast)}</div>`:'');
+ app.classList.toggle('big',S.simple);
+ const b=app.querySelector('.body'); if(b&&(k==='binome'||k==='grappe')) b.scrollTop=b.scrollHeight;
+ document.getElementById('jump').innerHTML=ORDER.map(([s,l])=>`<button data-jump="${s}" class="${(TABS.includes(s)?S.screen==='app'&&S.tab===s:S.screen===s)?'on':''}">${l}</button>`).join('');
+}
+function go(s){
+ clearTimeout(timer);
+ if(TABS.includes(s)){S.screen='app';S.tab=s}else S.screen=s;
+ if(s==='match') timer=setTimeout(()=>go('found'),1800);
+ render(); const b=app.querySelector('.body'); if(b&&s!=='binome'&&s!=='grappe') b.scrollTop=0;
+}
+function toast(t){S.toast=t;render();setTimeout(()=>{S.toast='';render()},1800)}
+function reply(kind){
+ setTimeout(()=>{
+  if(kind==='chat'){const L=M().lignes;S.chat.push({me:false,t:L[S.chat.filter(c=>!c.me).length%L.length]})}
+  else{const w=[['Béatrice',C.r,'Avec plaisir !'],['Gérard',C.j,'Bonne idée, je note.'],['Inès',C.c,'Je suis partante 🙌']][S.grappe.length%3];S.grappe.push({w:w[0],c:w[1],t:w[2]})}
+  render();
+ },1200);
+}
+function save(){const p=app.querySelector('#pn'),q=app.querySelector('#qt');if(p)S.prenom=p.value.trim()||'Thomas';if(q)S.quartier=q.value}
+app.addEventListener('click',ev=>{
+ const t=ev.target.closest('button,[data-bg]'); if(!t)return;
+ const d=t.dataset;
+ if('bg' in d&&ev.target!==t)return;
+ if('bg' in d||'close' in d){S.sheet=null;return render()}
+ save();
+ if(d.go)return go(d.go);
+ if(d.tab){S.screen='app';S.tab=d.tab;S.sheet=null;return render()}
+ if(d.ville){S.ville=d.ville;return render()}
+ if(d.statut){S.statut=d.statut;S.chat=[];return render()}
+ if(d.envie){S.envies.has(d.envie)?S.envies.delete(d.envie):S.envies.add(d.envie);return render()}
+ if('hello' in d){S.chat=[{me:true,t:`Bonjour ${M().nom} ! Ravi d’être ton binôme 😊`}];reply('chat');return go('binome')}
+ if(d.filt){S.filt=d.filt;return render()}
+ if(d.goEv){const on=S.going.has(d.goEv);on?S.going.delete(d.goEv):S.going.add(d.goEv);return toast(on?'Retiré de ton agenda':'Ajouté à ton agenda')}
+ if(d.help){const h=S.helps.find(x=>x.id===d.help);h.taken=!h.taken;return toast(h.taken?`${h.w} est prévenu·e, merci !`:'Proposition annulée')}
+ if(d.sheet){S.sheet=d.sheet;return render()}
+ if('simple' in d){S.simple=!S.simple;return render()}
+ if('reset' in d){location.reload()}
+});
+app.addEventListener('submit',ev=>{
+ ev.preventDefault(); const f=ev.target,v=(f.elements.t&&f.elements.t.value||'').trim(); if(!v)return;
+ if(f.dataset.send==='chat'){S.chat.push({me:true,t:v});render();reply('chat')}
+ else if(f.dataset.send==='grappe'){S.grappe.push({me:true,w:S.prenom,c:C.b,t:v});render();reply('grappe')}
+ else if('aide' in f.dataset){S.helps.unshift({id:'h'+Date.now(),w:S.prenom,c:C.b,t:v,x:(f.elements.x.value||'Dès que possible').trim(),mine:true,taken:false});S.sheet=null;toast('Demande envoyée à ta grappe')}
+});
+app.addEventListener('change',save);
+document.getElementById('jump').addEventListener('click',ev=>{const b=ev.target.closest('[data-jump]');if(!b)return;S.sheet=null;
+ if(b.dataset.jump==='binome'&&!S.chat.length){S.chat=[{me:true,t:`Bonjour ${M().nom} !`}];reply('chat')}
+ go(b.dataset.jump)});
+render();
+}
+</script>
+</body>
+</html>
