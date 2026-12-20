@@ -1,5 +1,5 @@
 {
-  "lead": "Des sites et des prototypes d'applis, réalisés en cours et dans mes projets, avec des outils digitaux et d'IA (Claude Code, HyperFrames). Tout se teste en un clic.",
+  "lead": "Des sites et des prototypes d'applis, réalisés en cours et dans mes projets, avec des outils digitaux et d'IA (Claude Code). Tout se teste en un clic.",
   "items": [
     {
       "title": "Maison Moinet, refonte du site",
@@ -48,36 +48,6 @@
       },
       "url": "saisonia/",
       "cta": "Tester le prototype"
-    },
-    {
-      "title": "Saisonia en vidéo",
-      "kicker": "Motion design",
-      "summary": "Une vidéo animée de 35 secondes qui présente les écrans de l'appli un par un, avec une bande-son calée sur le rythme.",
-      "tags": [
-        "Motion design",
-        "Vidéo"
-      ],
-      "image": {
-        "src": "images/digital/saisonia-video.jpg",
-        "alt": "Image extraite de la vidéo de présentation de Saisonia"
-      },
-      "url": "video/",
-      "cta": "Voir la vidéo"
-    },
-    {
-      "title": "Ce portfolio",
-      "kicker": "Site web",
-      "summary": "Le site que tu consultes : conçu et mis en ligne par moi, avec un outil pour modifier les textes et les photos sans toucher au code.",
-      "tags": [
-        "Site web",
-        "Contenu"
-      ],
-      "image": {
-        "src": "images/digital/portfolio.jpg",
-        "alt": "La page d'accueil de ce portfolio"
-      },
-      "url": "",
-      "cta": ""
     }
   ]
 }
