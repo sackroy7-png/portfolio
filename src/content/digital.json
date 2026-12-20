@@ -1,0 +1,41 @@
+{
+  "lead": "Des prototypes d'applis, une vidéo et ce site, que j'ai réalisés avec des outils digitaux et d'IA (Claude Code, HyperFrames). Tout se teste en un clic.",
+  "items": [
+    {
+      "title": "Binom",
+      "kicker": "Projet de cours · BUT TC",
+      "summary": "Une appli imaginée pour la Ville de Moulins : on s'inscrit, on découvre son binôme dans son quartier et on rejoint des rendez-vous près de chez soi. J'ai réalisé l'interface et le prototype cliquable.",
+      "tags": ["Interface", "Prototype", "Mobile"],
+      "image": { "src": "images/digital/binom.jpg", "alt": "Le prototype de l'appli Binom affiché dans un téléphone" },
+      "url": "binom/",
+      "cta": "Tester le prototype"
+    },
+    {
+      "title": "Saisonia, le prototype",
+      "kicker": "Prototype d'appli",
+      "summary": "Le prototype de l'appli emploi que je développe avec mon associé. Un côté jeune et un côté entreprise reliés : profil, offres triées par score de compatibilité, candidature, entretien.",
+      "tags": ["Parcours utilisateur", "Prototype", "Mobile"],
+      "image": { "src": "images/digital/saisonia.jpg", "alt": "Le prototype de l'appli Saisonia affiché dans un téléphone" },
+      "url": "saisonia/",
+      "cta": "Tester le prototype"
+    },
+    {
+      "title": "Saisonia en vidéo",
+      "kicker": "Motion design",
+      "summary": "Une vidéo animée de 35 secondes qui présente les écrans de l'appli un par un, avec une bande-son calée sur le rythme.",
+      "tags": ["Motion design", "Vidéo"],
+      "image": { "src": "images/digital/saisonia-video.jpg", "alt": "Image extraite de la vidéo de présentation de Saisonia" },
+      "url": "video/",
+      "cta": "Voir la vidéo"
+    },
+    {
+      "title": "Ce portfolio",
+      "kicker": "Site web",
+      "summary": "Le site que tu consultes : conçu et mis en ligne par moi, avec un outil pour modifier les textes et les photos sans toucher au code.",
+      "tags": ["Site web", "Contenu"],
+      "image": { "src": "images/digital/portfolio.jpg", "alt": "La page d'accueil de ce portfolio" },
+      "url": "",
+      "cta": ""
+    }
+  ]
+}

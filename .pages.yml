@@ -229,6 +229,32 @@ content:
           - { name: label, label: Texte du lien, type: string }
           - { name: url, label: Adresse (https://…), type: string }
 
+  # -------------------------------------------------------- PROJETS DIGITAUX
+  - name: digital
+    label: Projets digitaux
+    type: file
+    path: src/content/digital.json
+    format: json
+    fields:
+      - { name: lead, label: Phrase d'introduction, type: text }
+      - name: items
+        label: Projets
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: kicker, label: Petit sur-titre, type: string }
+          - { name: summary, label: Description, type: text }
+          - { name: tags, label: Étiquettes, type: string, list: true }
+          - name: image
+            label: Image
+            type: object
+            fields:
+              - { name: src, label: Image, type: image, options: { media: images, path: digital } }
+              - { name: alt, label: Description de l'image, type: string }
+          - { name: url, label: "Lien (ex. binom/ ou https://…), vide = pas de bouton", type: string }
+          - { name: cta, label: Texte du bouton, type: string }
+
   # -------------------------------------------------------------- MOODBOARD
   - name: moodboard
     label: Moodboard
