@@ -7,7 +7,7 @@ import SectionHead from "../components/SectionHead.jsx";
 export default function Projects() {
   return (
     <section id="projets" className="section container" aria-labelledby="projets-title">
-      <SectionHead index="03" label="Projet" title={<span id="projets-title">Ce que je construis.</span>} />
+      <SectionHead index="03" label="Projets" title={<span id="projets-title">Ce que je construis.</span>} />
 
       <div className="project-grid">
         {projects.map((project, i) => (

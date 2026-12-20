@@ -145,10 +145,90 @@
     ],
     "notes": [
       "Modèle économique envisagé : gratuit pour les jeunes, publication gratuite pour les entreprises, avec des options payantes (offre mise en avant, pack recruteur) et de la publicité locale.",
-      "Prochaine étape : un espace entreprise pour publier une offre et trier les candidatures avec les mêmes filtres.",
+      "Le prototype a maintenant un espace entreprise : publier une offre et voir les candidatures classées par compatibilité.",
       "À tester : les notifications d'offres correspondant au profil, et l'accompagnement des plus jeunes (stages de 3e et de seconde).",
       "Prototype : données fictives, distances calculées à vol d'oiseau depuis la ville choisie."
     ],
     "prototype": "saisonia"
+  },
+  {
+    "title": "Maison Moinet — refonte du site",
+    "slug": "moinet",
+    "kicker": "Projet de cours · BUT TC",
+    "status": "Réalisé",
+    "role": "Audit et proposition de refonte",
+    "highlight": "Proposition étudiante, site non officiel",
+    "summary": "Auditer le site de la plus ancienne confiserie de Vichy, puis proposer un nouveau site : boutique en ligne, histoire de la maison, savoir-faire et boutiques.",
+    "categories": [
+      "Audit",
+      "E-commerce",
+      "Site web"
+    ],
+    "cover": {
+      "src": "images/projets/moinet-accueil.jpg",
+      "alt": "Page d'accueil de la proposition de refonte du site Maison Moinet"
+    },
+    "context": "Dans le cadre d'un projet de cours de BUT TC, j'ai audité le site de la Confiserie Moinet, confiserie familiale de Vichy depuis 1852, puis proposé une refonte complète. Le site présenté ici est une proposition étudiante : il n'est pas le site officiel de la marque, et le panier renvoie vers la vraie boutique en ligne.",
+    "approachLabel": "De l'audit au nouveau site",
+    "approach": [
+      {
+        "title": "Audit du site actuel",
+        "text": "J'ai commencé par auditer le site existant de Moinet, pour repérer ce qu'il fallait garder et ce qu'il fallait améliorer."
+      },
+      {
+        "title": "Identité visuelle",
+        "text": "Une charte tirée de la marque : le rouge du logo, le papier crème, le bleu des carreaux Vichy et des coins coupés inspirés de l'octogone du logo."
+      },
+      {
+        "title": "Boutique en ligne",
+        "text": "Une soixantaine de produits classés par rayon, avec une recherche et un tri, et des fiches produit."
+      },
+      {
+        "title": "Histoire et savoir-faire",
+        "text": "Des pages qui racontent sept générations de confiseurs, les boîtes Moinet et la fabrication en Auvergne."
+      },
+      {
+        "title": "Les boutiques",
+        "text": "Une page pour chacune des six boutiques, de Vichy à Paris."
+      }
+    ],
+    "gallery": [
+      {
+        "src": "images/projets/moinet-boutique.jpg",
+        "alt": "Page boutique en ligne avec les rayons et les produits",
+        "caption": "La boutique en ligne, classée par rayon.",
+        "wide": true
+      },
+      {
+        "src": "images/projets/moinet-maison.jpg",
+        "alt": "Page La Maison",
+        "caption": "La Maison : sept générations.",
+        "wide": false
+      },
+      {
+        "src": "images/projets/moinet-mobile.jpg",
+        "alt": "Page d'accueil sur téléphone",
+        "caption": "La version téléphone.",
+        "wide": false
+      },
+      {
+        "src": "images/projets/moinet-savoir.jpg",
+        "alt": "Page savoir-faire",
+        "caption": "Le savoir-faire.",
+        "wide": false
+      },
+      {
+        "src": "images/projets/moinet-magasins.jpg",
+        "alt": "Page des six boutiques",
+        "caption": "Les six boutiques.",
+        "wide": false
+      }
+    ],
+    "links": [
+      {
+        "label": "Voir le site proposé",
+        "url": "./moinet/"
+      }
+    ]
   }
 ]
