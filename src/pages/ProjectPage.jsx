@@ -134,8 +134,8 @@ export default function ProjectPage({ slug }) {
             </div>
             <div className="case-proto__text">
               <h2 className="mono-label case-proto__label">Prototype interactif</h2>
-              <p className="case__lead">Teste l'application comme un utilisateur : filtre les offres, ouvre une fiche, postule, puis retrouve ta candidature et modifie ton profil.</p>
-              <p className="case-proto__note">Données fictives : entreprises, offres et profil sont inventés pour la démonstration.</p>
+              <p className="case__lead">{project.prototypeText || "Teste l'application comme un utilisateur : filtre les offres, ouvre une fiche, postule, puis retrouve ta candidature et modifie ton profil."}</p>
+              <p className="case-proto__note">{project.prototypeNote || "Données fictives : entreprises, offres et profil sont inventés pour la démonstration."}</p>
               <a className="btn" href={prototypeUrl} target="_blank" rel="noopener">Ouvrir le site du prototype ↗</a>
             </div>
           </Reveal>

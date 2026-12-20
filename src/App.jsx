@@ -7,7 +7,6 @@ import Hero from "./sections/Hero.jsx";
 import About from "./sections/About.jsx";
 import Experience from "./sections/Experience.jsx";
 import Projects from "./sections/Projects.jsx";
-import Digital from "./sections/Digital.jsx";
 import Moodboard from "./sections/Moodboard.jsx";
 import Skills from "./sections/Skills.jsx";
 import Documents from "./sections/Documents.jsx";
@@ -30,7 +29,6 @@ function Home() {
       <About />
       <Experience />
       <Projects />
-      <Digital />
       <Moodboard />
       <Skills />
       <Documents />

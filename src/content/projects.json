@@ -230,5 +230,57 @@
         "url": "./moinet/"
       }
     ]
+  },
+  {
+    "title": "Binom — prototype d'appli",
+    "slug": "binom",
+    "kicker": "Projet de cours · BUT TC",
+    "status": "Prototype",
+    "role": "Interface et prototype cliquable",
+    "summary": "Une appli imaginée pour la Ville de Moulins, qui met en lien des voisins de générations différentes.",
+    "categories": [
+      "Interface",
+      "Prototype",
+      "Application mobile"
+    ],
+    "cover": {
+      "src": "images/projets/binom-cover.jpg",
+      "alt": "Le prototype de l'appli Binom affiché dans un téléphone"
+    },
+    "context": "Binom est une appli imaginée pour la Ville de Moulins dans le cadre d'un projet de cours de BUT TC. Elle met en lien des habitants de générations différentes qui vivent près les uns des autres. J'ai réalisé l'interface et le prototype cliquable.",
+    "approachLabel": "Le parcours dans l'appli",
+    "approach": [
+      {
+        "title": "L'inscription",
+        "text": "On choisit sa ville, on se présente et on indique ce qui nous fait envie : vélo, cuisine, jeux de société…"
+      },
+      {
+        "title": "Le binôme",
+        "text": "L'appli propose un binôme, un voisin d'une autre génération avec des envies en commun, à qui on peut écrire."
+      },
+      {
+        "title": "La grappe",
+        "text": "Chaque binôme fait partie d'une grappe, un petit groupe de quartier avec sa discussion et ses ateliers."
+      },
+      {
+        "title": "Les rendez-vous",
+        "text": "Un agenda des rendez-vous organisés en ville, auxquels on s'inscrit en un clic."
+      },
+      {
+        "title": "Les coups de main",
+        "text": "On peut proposer ou demander un coup de main à ses voisins."
+      }
+    ],
+    "prototype": "binom",
+    "prototypeText": "Teste l'appli comme un habitant : inscris-toi, découvre ton binôme, écris-lui, rejoins ta grappe et inscris-toi à un rendez-vous.",
+    "prototypeNote": "Prototype de démonstration : les personnes et les rendez-vous sont fictifs.",
+    "gallery": [
+      {
+        "src": "images/projets/binom-ecrans.jpg",
+        "alt": "Quatre écrans de l'appli Binom : binôme trouvé, accueil, grappe et agenda",
+        "caption": "Le binôme, l'accueil, la grappe et l'agenda.",
+        "wide": true
+      }
+    ]
   }
 ]
